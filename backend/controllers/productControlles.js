@@ -50,7 +50,7 @@ const Product=require("../models/product.model")
         })
     }
  }
- 
+
   const destory=async(req,res)=>{
     try {
         const res = await Product.findByIdDelete(req.body)

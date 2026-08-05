@@ -1,3 +1,4 @@
+const { Verified } = require("lucide-react");
 const mongoose = require("mongoose");
 const userSchema = new mongoose.Schema({
   name: {
@@ -17,9 +18,16 @@ const userSchema = new mongoose.Schema({
 
   },
   mobile:{
-    type:Number,
+    type:Number, 
     unique:true,
-  },
+  },role:{
+    type:String,
+    enum:['user','admin'],
+    default:'user'
+  },Verified:{
+    type:Boolean,
+    default:false
+  }
 });
 const User= mongoose.Schema ("User",userSchema);
 module.exports=User
