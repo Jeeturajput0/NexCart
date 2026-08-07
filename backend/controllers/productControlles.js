@@ -1,5 +1,4 @@
 const Product = require("../models/product.model");
-const cloudinary = require("../config/cloudinary");
 
 const create = async (req, res) => {
   try {
@@ -7,8 +6,7 @@ const create = async (req, res) => {
     let imageUrl = req.body.imageUrl || "";
 
     if (req.file) {
-      const result = await cloudinary.uploader.upload(req.file.path);
-      imageUrl = result.secure_url;
+      imageUrl = `/uploads/${req.file.filename}`;
     }
 
     const product = await Product.create({
@@ -32,7 +30,9 @@ const list = async (req, res) => {
 
 const update = async (req, res) => {
   try {
-    const product = await Product.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+    const updates = { ...req.body };
+    if (req.file) updates.imageUrl = `/uploads/${req.file.filename}`;
+    const product = await Product.findByIdAndUpdate(req.params.id, updates, { new: true, runValidators: true });
     if (!product) return res.status(404).json({ success: false, message: "Product not found" });
     return res.status(200).json({ success: true, message: "Product updated successfully", data: product });
   } catch (error) {

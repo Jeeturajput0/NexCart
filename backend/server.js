@@ -13,10 +13,19 @@ connectDB();
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use("/uploads", express.static("uploads"));
 
 // Routes
 app.use("/auth", require("./routes/authRoute"));
-app.use("/api", require("./routes/protect.routes"));
+app.use("/api/admin", require("./routes/protect.routes"));
+
+app.use((error, req, res, next) => {
+  if (error instanceof require("multer").MulterError) {
+    return res.status(400).json({ success: false, message: error.message });
+  }
+  if (error) return res.status(400).json({ success: false, message: error.message || "Request failed" });
+  return next();
+});
 
 // Server
 const PORT = process.env.PORT || 3000;
