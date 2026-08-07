@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Eye, EyeOff, Lock, Mail, User, Zap } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { roleLabels, useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/AuthContext';
 
 const RegisterPage = () => {
   const navigate = useNavigate();
   const { register } = useAuth();
-  const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '', role: 'customer' });
+  const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '' });
   const [showPw, setShowPw] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
@@ -33,8 +33,8 @@ const RegisterPage = () => {
 
     setLoading(true);
     try {
-      const user = await register({ name: form.name, email: form.email, password: form.password, role: form.role });
-      navigate(`/dashboard/${user.role}`);
+      await register({ name: form.name, email: form.email, password: form.password });
+      navigate('/dashboard');
     } catch (error) {
       setErrors({ form: error.message || 'Registration failed' });
     } finally {
@@ -160,28 +160,6 @@ const RegisterPage = () => {
               {errors.password && <p className="text-xs text-red-500 mt-1">{errors.password}</p>}
             </div>
 
-            <div>
-              <label className="block text-xs font-semibold mb-1.5 uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
-                Account Type
-              </label>
-              <select
-                name="role"
-                value={form.role}
-                onChange={update}
-                className="w-full rounded-xl border px-4 py-3.5 text-sm outline-none transition-all focus:ring-2 focus:ring-sky-500/30"
-                style={{
-                  background: 'var(--bg-secondary)',
-                  borderColor: 'var(--border-color)',
-                  color: 'var(--text-primary)',
-                }}
-              >
-                {Object.entries(roleLabels).map(([value, label]) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </div>
 
             <div>
               <label className="block text-xs font-semibold mb-1.5 uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>

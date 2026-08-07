@@ -18,10 +18,6 @@ const userSchema = new mongoose.Schema({
   mobile:{
     type:Number, 
     unique:true,
-  },role:{
-    type:String,
-    enum:['customer','vendor','admin'],
-    default:'customer'
   }
 }, { timestamps: true });
 const User= mongoose.model ("User",userSchema);

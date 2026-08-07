@@ -16,7 +16,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Routes
 app.use("/auth", require("./routes/authRoute"));
-app.use("/api/admin", require("./routes/protect.routes"));
+app.use("/api", require("./routes/protect.routes"));
 
 // Server
 const PORT = process.env.PORT || 3000;

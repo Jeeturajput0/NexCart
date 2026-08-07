@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import {
-  Badge,
   Bell,
   ChevronRight,
   CreditCard,
@@ -12,7 +11,7 @@ import {
   Star,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { roleLabels, useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { formatPrice } from '../utils/helpers';
@@ -72,7 +71,6 @@ const ProfilePage = () => {
     name: 'Demo User',
     email: 'demo@ekshop.com',
     avatar: 'DU',
-    role: 'customer',
     joined: new Date().toISOString(),
   };
 
@@ -122,19 +120,6 @@ const ProfilePage = () => {
               <p className="text-sm mb-4" style={{ color: 'var(--text-muted)' }}>
                 {user.email}
               </p>
-              <div
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold"
-                style={{ background: 'rgba(14,165,233,0.12)', color: '#0ea5e9' }}
-              >
-                <Badge size={12} /> {roleLabels[user.role] || 'Customer'} Access
-              </div>
-              <button
-                onClick={() => navigate(`/dashboard/${user.role || 'customer'}`)}
-                className="mt-4 w-full rounded-xl px-4 py-2.5 text-sm font-semibold text-white"
-                style={{ background: 'linear-gradient(135deg, #0ea5e9, #8b5cf6)' }}
-              >
-                Open Dashboard
-              </button>
             </motion.div>
 
             <div className="rounded-2xl overflow-hidden" style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)' }}>

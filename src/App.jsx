@@ -4,8 +4,6 @@ import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { CartProvider } from './context/CartContext';
 import { WishlistProvider } from './context/WishlistContext';
-import DashboardLayout from './components/dashboard/DashboardLayout';
-import RoleGate from './components/dashboard/RoleGate';
 import Layout from './components/layout/Layout';
 import HomePage from './pages/HomePage';
 import ProductsPage from './pages/ProductsPage';
@@ -16,10 +14,8 @@ import CheckoutPage from './pages/CheckoutPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import ProfilePage from './pages/ProfilePage';
+import AdminDashboardPage from './pages/AdminDashboardPage';
 import NotFoundPage from './pages/NotFoundPage';
-import AdminDashboardPage from './pages/dashboard/AdminDashboardPage';
-import VendorDashboardPage from './pages/dashboard/VendorDashboardPage';
-import CustomerDashboardPage from './pages/dashboard/CustomerDashboardPage';
 
 const App = () => {
   return (
@@ -45,6 +41,7 @@ const App = () => {
               <Routes>
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
+                <Route path="/dashboard" element={<AdminDashboardPage />} />
 
                 <Route path="/" element={<Layout><HomePage /></Layout>} />
                 <Route path="/products" element={<Layout><ProductsPage /></Layout>} />
@@ -54,48 +51,6 @@ const App = () => {
                 <Route path="/checkout" element={<Layout><CheckoutPage /></Layout>} />
                 <Route path="/profile" element={<Layout><ProfilePage /></Layout>} />
 
-                <Route
-                  path="/dashboard/admin"
-                  element={
-                    <RoleGate allow={['admin']}>
-                      <DashboardLayout
-                        role="admin"
-                        title="Admin Control Room"
-                        subtitle="Track platform growth, manage operational workflows, and monitor high-level commerce health."
-                      >
-                        <AdminDashboardPage />
-                      </DashboardLayout>
-                    </RoleGate>
-                  }
-                />
-                <Route
-                  path="/dashboard/vendor"
-                  element={
-                    <RoleGate allow={['vendor']}>
-                      <DashboardLayout
-                        role="vendor"
-                        title="Vendor Operations"
-                        subtitle="Manage your catalog, stock, earnings, and order flow from a premium workspace."
-                      >
-                        <VendorDashboardPage />
-                      </DashboardLayout>
-                    </RoleGate>
-                  }
-                />
-                <Route
-                  path="/dashboard/customer"
-                  element={
-                    <RoleGate allow={['customer']}>
-                      <DashboardLayout
-                        role="customer"
-                        title="Customer Dashboard"
-                        subtitle="Follow orders, manage saved items, and keep your shopping details organized."
-                      >
-                        <CustomerDashboardPage />
-                      </DashboardLayout>
-                    </RoleGate>
-                  }
-                />
 
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
