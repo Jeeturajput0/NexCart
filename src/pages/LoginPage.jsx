@@ -34,8 +34,7 @@ const LoginPage = () => {
       const user = await login({ email: form.email, password: form.password });
       navigate(`/dashboard/${user.role}`);
     } catch (error) {
-      if (error.requiresOtpVerification) navigate('/verify-otp', { state: { email: error.email || form.email } });
-      else setErrors({ form: error.message || 'Login failed' });
+      setErrors({ form: error.message || 'Login failed' });
     } finally {
       setLoading(false);
     }

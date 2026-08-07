@@ -33,8 +33,8 @@ const RegisterPage = () => {
 
     setLoading(true);
     try {
-      await register({ name: form.name, email: form.email, password: form.password, role: form.role });
-      navigate('/verify-otp', { state: { email: form.email } });
+      const user = await register({ name: form.name, email: form.email, password: form.password, role: form.role });
+      navigate(`/dashboard/${user.role}`);
     } catch (error) {
       setErrors({ form: error.message || 'Registration failed' });
     } finally {

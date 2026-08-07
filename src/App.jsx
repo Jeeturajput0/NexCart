@@ -15,7 +15,6 @@ import WishlistPage from './pages/WishlistPage';
 import CheckoutPage from './pages/CheckoutPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
-import VerifyOtpPage from './pages/VerifyOtpPage';
 import ProfilePage from './pages/ProfilePage';
 import NotFoundPage from './pages/NotFoundPage';
 import AdminDashboardPage from './pages/dashboard/AdminDashboardPage';
@@ -46,7 +45,6 @@ const App = () => {
               <Routes>
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
-                <Route path="/verify-otp" element={<VerifyOtpPage />} />
 
                 <Route path="/" element={<Layout><HomePage /></Layout>} />
                 <Route path="/products" element={<Layout><ProductsPage /></Layout>} />

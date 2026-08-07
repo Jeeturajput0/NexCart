@@ -99,8 +99,10 @@ export const AuthProvider = ({ children }) => {
     });
     const data = await response.json();
     if (!response.ok) throw data;
-    toast.success('OTP sent to your email', { style: { borderRadius: '16px' } });
-    return data;
+    const user = { id: data._id, name: data.name, email: data.email, role: data.role, roles: [data.role], avatar: data.name.slice(0, 2).toUpperCase() };
+    setSession({ isAuthenticated: true, user, token: data.token });
+    toast.success('Account created successfully', { style: { borderRadius: '16px' } });
+    return user;
   };
 
   const logout = () => {
