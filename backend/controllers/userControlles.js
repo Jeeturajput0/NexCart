@@ -1,77 +1,41 @@
-const { useParams } = require("react-router-dom");
+const User = require("../models/user.model");
 
-const User = require("../models/user.model")
-const User_id= useParams()
-const create = async () => {
-  const { name, password, email, mobile }=req.body
-  try{
-    const res = await User.create({
-    name,
-    password,
-    email,
-    mobile,
-  });
-res.Stauts(501).json({
-    success:true,
-    message:"user Created Successful",
-    data:res.data
-})
-  }catch(error){
-    res.Status(400).json({
-        success:false,
-    message:"user created failed"
-    
-    })
-  
-  };
+const create = async (req, res) => {
+  try {
+    const user = await User.create(req.body);
+    return res.status(201).json({ success: true, message: "User created successfully", data: user });
+  } catch (error) {
+    return res.status(400).json({ success: false, message: "User creation failed", error: error.message });
+  }
 };
 
-const list =async () => {
-    try {
-        const res =  await User.findOne(name,email)
-        res.Status(200).json({
-            success:true,
-            message:"user list Successful",
-            data:res.data
-        })
-    } catch (error) {
-        res.Status(400).json({
-        success:false,
-    message:"user list failed"
-    })
-    }
-}
-const update =async()=>{
-    try {
-        const res = await User.findByUpdate(req.boay.User_id,{new:true})
-         res.Status(200).json({
-        success:true,
-    message:"user edits successful",
-    data:res.data
-    })
-    } catch (error) {
- res.Status(400).json({
-        success:false,
-    message:"user edits failed"
-    })
-        
-    }
-}
+const list = async (req, res) => {
+  try {
+    const users = await User.find().select("-password");
+    return res.status(200).json({ success: true, message: "Users fetched successfully", data: users });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: "Users fetch failed", error: error.message });
+  }
+};
 
-const destory =async()=>{
-    try {
-        const res=await  User.findByDelete()
-         res.Status(500).json({
-        success:true,
-    message:"user delete successful",
-    data:res.data
-    })
-        } catch (error) {
-             res.Status(400).json({
-        success:false,
-    message:"user delete failed"
-    })
-        
-    }
-}
-module.export={create,list,update,destory}
+const update = async (req, res) => {
+  try {
+    const user = await User.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true }).select("-password");
+    if (!user) return res.status(404).json({ success: false, message: "User not found" });
+    return res.status(200).json({ success: true, message: "User updated successfully", data: user });
+  } catch (error) {
+    return res.status(400).json({ success: false, message: "User update failed", error: error.message });
+  }
+};
+
+const destroy = async (req, res) => {
+  try {
+    const user = await User.findByIdAndDelete(req.params.id);
+    if (!user) return res.status(404).json({ success: false, message: "User not found" });
+    return res.status(200).json({ success: true, message: "User deleted successfully" });
+  } catch (error) {
+    return res.status(400).json({ success: false, message: "User deletion failed", error: error.message });
+  }
+};
+
+module.exports = { create, list, update, destroy };

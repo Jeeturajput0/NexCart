@@ -1,81 +1,53 @@
-const Product=require("../models/product.model")
-const cloudinary = require("../config/cloudinary")
- const create=async(req,res)=>{
-     try 
-     {
-        const {title,details,saleprice,brand,size,color,mrp,imageUrl,isActive,category,varientes}=req.body;
-        let imageUrl =" ";
-        if(req.file){
-       
-            const result = await cloudinary.uploader.upload(res.file.path);
-         console.log(result);
-         
-            imageUrl =result.secure_url; 
+const Product = require("../models/product.model");
+const cloudinary = require("../config/cloudinary");
 
-        }
-        const res = await Product.create({title,details,saleprice,brand,size,color,mrp,isActive,category,varientes})
-        res.status(500).json({
-            success:true,
-            message:"Products create Sucessful",
-            data:res.data
-        })
-    } catch (error) {
-         res.status(400).json({
-            success:true,
-            message:"Products failed failed",
-            
-        })
-    }
- }
+const create = async (req, res) => {
+  try {
+    const { title, details, saleprice, brand, size, color, mrp, isActive, category, varientes } = req.body;
+    let imageUrl = req.body.imageUrl || "";
 
-  const list=async(req,res)=>{
-    try {
-        const res = await Product.findById().populate("category")
-        res.status(500).json({
-            success:true,
-            message:"Products list Sucessful",
-            data:res.data
-        })
-    } catch (error) {
-         res.status(400).json({
-            success:true,
-            message:"Products list failed",
-            
-        })
+    if (req.file) {
+      const result = await cloudinary.uploader.upload(req.file.path);
+      imageUrl = result.secure_url;
     }
- }
- 
-  const update=async(req,res)=>{
-    try {
-        const res = await Product.findByIdUpdate(req.body,{mew:true})
-        res.status(500).json({
-            success:true,
-            message:"Products edits Sucessful",
-            data:res.data
-        })
-    } catch (error) {
-         res.status(400).json({
-            success:true,
-            message:"Products edits failed",
-            
-        })
-    }
- }
 
-  const destory=async(req,res)=>{
-    try {
-        const res = await Product.findByIdDelete(req.body)
-        res.status(500).json({
-            success:true,
-            message:"Products delete Sucessful",
-            data:res.data
-        })
-    } catch (error) {
-         res.status(400).json({
-            success:true,
-            message:"Products delete failed",
-            
-        })
-    }
- }
- module.exports={create,list,update,destory}
+    const product = await Product.create({
+      title, details, saleprice, brand, size, color, mrp, imageUrl, isActive, category, varientes,
+    });
+
+    return res.status(201).json({ success: true, message: "Product created successfully", data: product });
+  } catch (error) {
+    return res.status(400).json({ success: false, message: "Product creation failed", error: error.message });
+  }
+};
+
+const list = async (req, res) => {
+  try {
+    const products = await Product.find().populate("category");
+    return res.status(200).json({ success: true, message: "Products fetched successfully", data: products });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: "Products fetch failed", error: error.message });
+  }
+};
+
+const update = async (req, res) => {
+  try {
+    const product = await Product.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+    if (!product) return res.status(404).json({ success: false, message: "Product not found" });
+    return res.status(200).json({ success: true, message: "Product updated successfully", data: product });
+  } catch (error) {
+    return res.status(400).json({ success: false, message: "Product update failed", error: error.message });
+  }
+};
+
+const destroy = async (req, res) => {
+  try {
+    const product = await Product.findByIdAndDelete(req.params.id);
+    if (!product) return res.status(404).json({ success: false, message: "Product not found" });
+    return res.status(200).json({ success: true, message: "Product deleted successfully", data: product });
+  } catch (error) {
+    return res.status(400).json({ success: false, message: "Product deletion failed", error: error.message });
+  }
+};
+
+module.exports = { create, list, update, destroy };

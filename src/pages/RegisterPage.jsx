@@ -32,12 +32,14 @@ const RegisterPage = () => {
     if (!validate()) return;
 
     setLoading(true);
-    await new Promise((resolve) => setTimeout(resolve, 1400));
-
-    register({ name: form.name, email: form.email, role: form.role });
-
-    setLoading(false);
-    navigate(`/dashboard/${form.role}`);
+    try {
+      await register({ name: form.name, email: form.email, password: form.password, role: form.role });
+      navigate('/verify-otp', { state: { email: form.email } });
+    } catch (error) {
+      setErrors({ form: error.message || 'Registration failed' });
+    } finally {
+      setLoading(false);
+    }
   };
 
   const inputStyle = (name) => ({
@@ -78,6 +80,7 @@ const RegisterPage = () => {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
+            {errors.form && <p className="text-sm text-red-500">{errors.form}</p>}
             <div>
               <label className="block text-xs font-semibold mb-1.5 uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
                 Full Name

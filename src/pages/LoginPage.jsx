@@ -30,12 +30,15 @@ const LoginPage = () => {
     if (!validate()) return;
 
     setLoading(true);
-    await new Promise((resolve) => setTimeout(resolve, 1200));
-
-    login({ email: form.email, role: form.role });
-
-    setLoading(false);
-    navigate(`/dashboard/${form.role}`);
+    try {
+      const user = await login({ email: form.email, password: form.password });
+      navigate(`/dashboard/${user.role}`);
+    } catch (error) {
+      if (error.requiresOtpVerification) navigate('/verify-otp', { state: { email: error.email || form.email } });
+      else setErrors({ form: error.message || 'Login failed' });
+    } finally {
+      setLoading(false);
+    }
   };
 
   const Field = ({ icon: Icon, label, name, type, placeholder }) => (
@@ -100,6 +103,7 @@ const LoginPage = () => {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
+            {errors.form && <p className="text-sm text-red-500">{errors.form}</p>}
             <Field icon={Mail} label="Email" name="email" type="email" placeholder="john@example.com" />
             <Field
               icon={Lock}

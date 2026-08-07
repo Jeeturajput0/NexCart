@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 import { getFromStorage, removeFromStorage, saveToStorage, STORAGE_KEYS } from '../utils/localStorage';
 
 const AuthContext = createContext();
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 const defaultUsers = {
   admin: {
@@ -77,49 +78,29 @@ export const AuthProvider = ({ children }) => {
     }
   }, [session]);
 
-  const login = ({ email, name, role = 'customer' }) => {
-    const presetUser =
-      defaultUsers[role] ??
-      {
-        id: `${role}-${Date.now()}`,
-        name: name || 'Demo User',
-        email,
-        avatar: (name || email || 'DU').slice(0, 2).toUpperCase(),
-        role,
-        roles: [role],
-        joined: new Date().toISOString(),
-      };
+  const login = async ({ email, password }) => {
+    const response = await fetch(`${API_URL}/auth/login`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }),
+    });
+    const data = await response.json();
+    if (!response.ok) throw data;
 
-    const user = {
-      ...presetUser,
-      name: name || presetUser.name,
-      email: email || presetUser.email,
-      avatar: presetUser.avatar || (name || email || 'DU').slice(0, 2).toUpperCase(),
-    };
-
-    setSession({ isAuthenticated: true, user });
+    const user = { id: data._id, name: data.name, email: data.email, role: data.role, roles: [data.role], avatar: data.name.slice(0, 2).toUpperCase() };
+    setSession({ isAuthenticated: true, user, token: data.token });
     toast.success(`Signed in as ${roleLabels[user.role]}`, {
       style: { borderRadius: '16px' },
     });
     return user;
   };
 
-  const register = ({ name, email, role = 'customer' }) => {
-    const user = {
-      id: `${role}-${Date.now()}`,
-      name,
-      email,
-      avatar: name.slice(0, 2).toUpperCase(),
-      role,
-      roles: [role],
-      joined: new Date().toISOString(),
-    };
-
-    setSession({ isAuthenticated: true, user });
-    toast.success('Account created successfully', {
-      style: { borderRadius: '16px' },
+  const register = async ({ name, email, password, role }) => {
+    const response = await fetch(`${API_URL}/auth/register`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, password, role }),
     });
-    return user;
+    const data = await response.json();
+    if (!response.ok) throw data;
+    toast.success('OTP sent to your email', { style: { borderRadius: '16px' } });
+    return data;
   };
 
   const logout = () => {

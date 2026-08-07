@@ -1,14 +1,26 @@
+require("dotenv").config();
+
 const express = require("express");
 const cors = require("cors");
 const connectDB = require("./config/db");
+
 const app = express();
-const Port = 3000;
+
+// Database Connection
 connectDB();
 
+// Middleware
+app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Routes
 app.use("/auth", require("./routes/authRoute"));
-app.use("api/amdin/", require("./routes/protect.routes"));
+app.use("/api/admin", require("./routes/protect.routes"));
+
+// Server
 const PORT = process.env.PORT || 3000;
-app.listen(Port, () => {
-  console.log(`http://localhost:${Port}/`);
+
+app.listen(PORT, () => {
+  console.log(`🚀 Server running on http://localhost:${PORT}`);
 });

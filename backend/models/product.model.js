@@ -1,21 +1,20 @@
-const { number } = require("framer-motion");
 const mongoose = require("mongoose");
 const varientSchmea = new mongoose.Schema({
   color: {
     type: String,
-    requried: true,
+    required: true,
   },
   price: {
     type: Number,
-    requried: true,
+    required: true,
   },
   size: {
     type: String,
-    requried: true,
+    required: true,
   },
   sku: {
     type: String,
-    requried: true,
+    required: true,
   },
   stock: {
     type: String,
@@ -24,35 +23,35 @@ const varientSchmea = new mongoose.Schema({
 const ProductSchema = new mongoose.Schema({
   title: {
     type: String,
-    require: true,
+    required: true,
   },
   details: {
     type: String,
-    requried: true,
+    required: true,
   },
   saleprice: {
     type: Number,
-    requried: true,
+    required: true,
   },
   brand: {
     type: String,
   },
   size: {
     type: String,
-    requried: true,
+    required: true,
   },
   color: {
     type: String,
     requried: true,
   },imageUrl:{
     type:String,
-    requried:true,
+    required:true,
 
   },
-  mrp: { type: String, requried: true },
+  mrp: { type: String, required: true },
   isActive: {
     type: Boolean,
-    requried: true,
+    required: true,
     default: true,
   },
   category: {
@@ -61,5 +60,5 @@ const ProductSchema = new mongoose.Schema({
   },
   varientes: [varientSchmea],
 });
-const Products = mongoose.schema("ProductSchema", Products);
+const Products = mongoose.model("Product", ProductSchema);
 module.exports = Products;
