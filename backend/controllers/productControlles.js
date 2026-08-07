@@ -1,7 +1,18 @@
 const Product=require("../models/product.model")
+const cloudinary = require("../config/cloudinary")
  const create=async(req,res)=>{
-    const {title,details,saleprice,brand,size,color,mrp,isActive,category,varientes}=req.body;
-    try {
+     try 
+     {
+        const {title,details,saleprice,brand,size,color,mrp,imageUrl,isActive,category,varientes}=req.body;
+        let imageUrl =" ";
+        if(req.file){
+       
+            const result = await cloudinary.uploader.upload(res.file.path);
+         console.log(result);
+         
+            imageUrl =result.secure_url; 
+
+        }
         const res = await Product.create({title,details,saleprice,brand,size,color,mrp,isActive,category,varientes})
         res.status(500).json({
             success:true,

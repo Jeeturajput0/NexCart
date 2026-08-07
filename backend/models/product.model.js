@@ -44,6 +44,10 @@ const ProductSchema = new mongoose.Schema({
   color: {
     type: String,
     requried: true,
+  },imageUrl:{
+    type:String,
+    requried:true,
+
   },
   mrp: { type: String, requried: true },
   isActive: {
